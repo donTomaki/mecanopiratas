@@ -1,5 +1,6 @@
 import type { Ctx } from '../app';
 import type { Profile } from '../core/types';
+import { sfx } from '../services/audio';
 
 /** Crea un elemento con clase y texto opcionales. */
 export function el<K extends keyof HTMLElementTagNameMap>(
@@ -47,6 +48,39 @@ export function header(profile: Profile, ctx: Ctx): HTMLElement {
     navBtn('🛒 Mercado', 'Mercado Pirata', 'shop'),
   );
 
-  bar.append(who, nav, doubloons);
+  // Interruptores de sonido y voz (persisten en el perfil)
+  const toggles = el('div', 'nav-buttons');
+  const toggle = (
+    key: 'sound' | 'voice',
+    onLabel: string,
+    offLabel: string,
+    title: string,
+  ) => {
+    const btn = el('button', 'nav-button toggle-button');
+    const paint = () => {
+      const active = ctx.state.profile!.settings[key];
+      btn.textContent = active ? onLabel : offLabel;
+      btn.classList.toggle('off', !active);
+    };
+    btn.title = title;
+    btn.addEventListener('click', () => {
+      const current = ctx.state.profile!;
+      const updated = {
+        ...current,
+        settings: { ...current.settings, [key]: !current.settings[key] },
+      };
+      ctx.saveCurrentProfile(updated);
+      if (key === 'sound') sfx.enabled = updated.settings.sound;
+      paint();
+    });
+    paint();
+    return btn;
+  };
+  toggles.append(
+    toggle('sound', '🔊', '🔇', 'Sonidos del juego'),
+    toggle('voice', '🗣️', '🤫', 'Voz que lee las instrucciones'),
+  );
+
+  bar.append(who, nav, toggles, doubloons);
   return bar;
 }

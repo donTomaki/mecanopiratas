@@ -87,6 +87,8 @@ button {
   transition: transform 0.1s, background 0.2s;
 }
 .nav-button:hover { background: var(--gold-light); transform: scale(1.05); }
+.toggle-button { min-width: 52px; }
+.toggle-button.off { opacity: 0.55; }
 
 /* ---------- botones grandes ---------- */
 .big-button {
