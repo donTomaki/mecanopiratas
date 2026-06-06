@@ -40,7 +40,8 @@ export interface IslandProgress {
   stars: 0 | 1 | 2 | 3;
   bestAccuracy: number;
   bestPpm: number;
-  completedExercises: string[];  // ids
+  completedExercises: string[];            // ids
+  exerciseAccuracy: Record<string, number>; // última precisión por ejercicio
 }
 
 export interface ProfileSettings { sound: boolean; voice: boolean; }
