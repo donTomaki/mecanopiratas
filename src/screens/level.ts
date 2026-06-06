@@ -86,6 +86,9 @@ export function renderLevel(root: HTMLElement, ctx: Ctx, params?: ScreenParams):
       accuracy: snap.accuracy,
       ppm: snap.ppm,
       failed,
+      ms: snap.elapsedMs,
+      hitsByChar: snap.hitsByChar,
+      errorsByChar: snap.errorsByChar,
     });
   }
 

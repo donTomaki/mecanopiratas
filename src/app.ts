@@ -11,6 +11,9 @@ export interface ResultsParams extends LevelParams {
   accuracy: number;
   ppm: number;
   failed: boolean;
+  ms: number;
+  hitsByChar: Record<string, number>;
+  errorsByChar: Record<string, number>;
 }
 
 export type ScreenParams = Partial<LevelParams & ResultsParams>;

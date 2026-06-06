@@ -12,6 +12,9 @@ export function renderResults(root: HTMLElement, ctx: Ctx, params?: ScreenParams
   const accuracy = params?.accuracy ?? 0;
   const ppm = params?.ppm ?? 0;
   const failed = params?.failed ?? false;
+  const ms = params?.ms ?? 0;
+  const hitsByChar = params?.hitsByChar ?? {};
+  const errorsByChar = params?.errorsByChar ?? {};
 
   const island = getIsland(islandId);
   const exercise = island.exercises[exerciseIndex];
@@ -44,6 +47,9 @@ export function renderResults(root: HTMLElement, ctx: Ctx, params?: ScreenParams
     accuracy,
     ppm,
     completed: true,
+    ms,
+    hitsByChar,
+    errorsByChar,
   });
   ctx.saveCurrentProfile(updated);
 
