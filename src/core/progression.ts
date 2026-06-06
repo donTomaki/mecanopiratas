@@ -1,4 +1,4 @@
-import type { ExerciseResult, IslandProgress, Profile } from './types';
+import type { ExerciseResult, HistoryEntry, IslandProgress, KeyStat, Profile } from './types';
 import { starsFor } from './metrics';
 import { getIsland } from '../data/islands';
 
@@ -62,9 +62,27 @@ export function applyExerciseResult(
     progress.stars = Math.max(previous.stars, starsFor(mean)) as IslandProgress['stars'];
   }
 
+  // Historial (cap 200) y acumulado por tecla para la vista de padres
+  const entry: HistoryEntry = {
+    date: new Date().toISOString(),
+    exerciseId: result.exerciseId,
+    accuracy: result.accuracy,
+    ppm: result.ppm,
+    ms: result.ms,
+  };
+  const keyStats: Record<string, KeyStat> = { ...profile.keyStats };
+  for (const [ch, n] of Object.entries(result.hitsByChar))
+    keyStats[ch] = { hits: (keyStats[ch]?.hits ?? 0) + n, errors: keyStats[ch]?.errors ?? 0 };
+  for (const [ch, n] of Object.entries(result.errorsByChar))
+    keyStats[ch] = { hits: keyStats[ch]?.hits ?? 0, errors: (keyStats[ch]?.errors ?? 0) + n };
+
   return {
     ...profile,
     doubloons: profile.doubloons + doubloonReward(result.accuracy, firstTime),
     islands: { ...profile.islands, [islandId]: progress },
+    history: [...profile.history, entry].slice(-HISTORY_CAP),
+    keyStats,
   };
 }
+
+const HISTORY_CAP = 200;

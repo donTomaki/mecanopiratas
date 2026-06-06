@@ -34,7 +34,20 @@ export interface ExerciseResult {
   accuracy: number;       // 0-100
   ppm: number;            // pulsaciones por minuto
   completed: boolean;
+  ms: number;             // duración del ejercicio
+  hitsByChar: Record<string, number>;   // aciertos por carácter esperado
+  errorsByChar: Record<string, number>; // fallos por carácter esperado
 }
+
+export interface HistoryEntry {
+  date: string;        // ISO completo
+  exerciseId: string;
+  accuracy: number;
+  ppm: number;
+  ms: number;
+}
+
+export interface KeyStat { hits: number; errors: number; }
 
 export interface IslandProgress {
   stars: 0 | 1 | 2 | 3;
@@ -57,4 +70,6 @@ export interface Profile {
   activePet: string | null;
   settings: ProfileSettings;
   createdAt: string;                       // ISO
+  history: HistoryEntry[];                 // últimos resultados (cap 200)
+  keyStats: Record<string, KeyStat>;       // acumulado por carácter
 }

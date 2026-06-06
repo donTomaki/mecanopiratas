@@ -19,6 +19,8 @@ function makeProfile(overrides: Partial<Profile> = {}): Profile {
     activePet: null,
     settings: { sound: true, voice: true },
     createdAt: '2026-06-06T00:00:00.000Z',
+    history: [],
+    keyStats: {},
     ...overrides,
   };
 }
@@ -28,6 +30,9 @@ const result = (exerciseId: string, accuracy = 100, ppm = 30): ExerciseResult =>
   accuracy,
   ppm,
   completed: true,
+  ms: 1000,
+  hitsByChar: {},
+  errorsByChar: {},
 });
 
 describe('isIslandUnlocked', () => {
@@ -82,6 +87,35 @@ describe('applyExerciseResult', () => {
     p = applyExerciseResult(p, 1, result('1-3', 99));
     expect(islandCompleted(p, 1)).toBe(true);
     expect(p.islands[1].stars).toBe(3); // media 98 → 3 estrellas
+  });
+
+  it('añade entrada de historial y acumula keyStats', () => {
+    let p = makeProfile();
+    p = applyExerciseResult(p, 1, {
+      exerciseId: '1-1', accuracy: 90, ppm: 25, completed: true,
+      ms: 60_000, hitsByChar: { f: 3 }, errorsByChar: { f: 1, j: 2 },
+    });
+    expect(p.history).toHaveLength(1);
+    expect(p.history[0]).toMatchObject({ exerciseId: '1-1', accuracy: 90, ppm: 25, ms: 60_000 });
+    expect(p.keyStats).toEqual({ f: { hits: 3, errors: 1 }, j: { hits: 0, errors: 2 } });
+    // acumula
+    p = applyExerciseResult(p, 1, {
+      exerciseId: '1-1', accuracy: 100, ppm: 30, completed: true,
+      ms: 30_000, hitsByChar: { f: 2 }, errorsByChar: {},
+    });
+    expect(p.keyStats.f).toEqual({ hits: 5, errors: 1 });
+    expect(p.history).toHaveLength(2);
+  });
+
+  it('el historial se limita a las 200 entradas más recientes', () => {
+    let p = makeProfile();
+    for (let i = 0; i < 205; i++)
+      p = applyExerciseResult(p, 1, {
+        exerciseId: '1-1', accuracy: 100, ppm: i, completed: true,
+        ms: 1000, hitsByChar: {}, errorsByChar: {},
+      });
+    expect(p.history).toHaveLength(200);
+    expect(p.history.at(-1)!.ppm).toBe(204); // se conservan las recientes
   });
 
   it('rejugar nunca reduce estrellas ni mejores marcas', () => {
