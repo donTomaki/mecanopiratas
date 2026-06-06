@@ -14,6 +14,20 @@ Tesoro Legendario.
 - 👧👦 **Perfiles locales** (varios hermanos en el mismo ordenador) con progreso individual, guardados en el navegador.
 - 🔊 Efectos de sonido sintetizados y 🗣️ voz en español (desactivables).
 
+## 🎮 Jugar online
+
+**https://dontomaki.github.io/mecanopiratas/**
+
+Es una **PWA**: desde Chrome/Edge puedes instalarla (icono ⊕ en la barra de
+direcciones) y funciona **sin internet** después de la primera visita. El
+progreso se guarda en cada ordenador.
+
+## 👨‍👩‍👧 Zona de padres
+
+Desde la pantalla de perfiles, el enlace «Zona de padres» muestra por cada
+hijo: islas completadas, precisión media, evolución de velocidad (PPM),
+minutos de práctica de los últimos 7 días y las teclas con más fallos.
+
 ## Cómo arrancar
 
 ```bash
