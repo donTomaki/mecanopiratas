@@ -1,28 +1,50 @@
 import type { Profile } from '../core/types';
 
-const STORE_KEY = 'mecanopiratas:v1';
-const VERSION = 1;
+const STORE_KEY = 'mecanopiratas:v2';
+const LEGACY_KEY = 'mecanopiratas:v1';
+const VERSION = 2;
 
 interface StoreShape {
   version: number;
   profiles: Profile[];
 }
 
-/** Carga los perfiles. Datos ausentes, corruptos o de versión desconocida → []. */
-export function loadProfiles(): Profile[] {
+function parseStore(raw: string | null, expectedVersion: number): Profile[] | null {
+  if (!raw) return null;
   try {
-    const raw = localStorage.getItem(STORE_KEY);
-    if (!raw) return [];
     const parsed: unknown = JSON.parse(raw);
     if (
       typeof parsed !== 'object' ||
       parsed === null ||
-      (parsed as StoreShape).version !== VERSION ||
+      (parsed as StoreShape).version !== expectedVersion ||
       !Array.isArray((parsed as StoreShape).profiles)
     ) {
-      return [];
+      return null;
     }
     return (parsed as StoreShape).profiles;
+  } catch {
+    return null;
+  }
+}
+
+/** Migración v1→v2: los perfiles ganan history y keyStats vacíos. */
+function migrateFromV1(): Profile[] | null {
+  const v1 = parseStore(localStorage.getItem(LEGACY_KEY), 1);
+  if (!v1) return null;
+  const migrated = v1.map((p) => ({ ...p, history: p.history ?? [], keyStats: p.keyStats ?? {} }));
+  persist(migrated);
+  localStorage.removeItem(LEGACY_KEY);
+  return migrated;
+}
+
+/** Carga los perfiles. Datos ausentes, corruptos o de versión desconocida → []. */
+export function loadProfiles(): Profile[] {
+  try {
+    const v2 = parseStore(localStorage.getItem(STORE_KEY), VERSION);
+    if (v2) return v2;
+    // Si hay un valor v2 inválido (corrupto/versión rara) no intentamos migrar encima
+    if (localStorage.getItem(STORE_KEY) !== null) return [];
+    return migrateFromV1() ?? [];
   } catch {
     return [];
   }
@@ -60,5 +82,7 @@ export function createProfile(name: string, avatar: string): Profile {
     activePet: null,
     settings: { sound: true, voice: true },
     createdAt: new Date().toISOString(),
+    history: [],
+    keyStats: {},
   };
 }

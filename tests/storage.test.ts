@@ -50,12 +50,32 @@ describe('storage', () => {
   });
 
   it('JSON corrupto → [] sin lanzar', () => {
-    localStorage.setItem('mecanopiratas:v1', '{corrupto!!');
+    localStorage.setItem('mecanopiratas:v2', '{corrupto!!');
     expect(loadProfiles()).toEqual([]);
   });
 
   it('versión desconocida → []', () => {
-    localStorage.setItem('mecanopiratas:v1', JSON.stringify({ version: 99, profiles: [{}] }));
+    localStorage.setItem('mecanopiratas:v2', JSON.stringify({ version: 99, profiles: [{}] }));
+    expect(loadProfiles()).toEqual([]);
+  });
+
+  it('migra datos v1 a v2 añadiendo history y keyStats', () => {
+    const v1Profile = { ...createProfile('Vera', '🦜') } as Record<string, unknown>;
+    delete v1Profile.history;
+    delete v1Profile.keyStats;
+    localStorage.setItem('mecanopiratas:v1', JSON.stringify({ version: 1, profiles: [v1Profile] }));
+    const loaded = loadProfiles();
+    expect(loaded).toHaveLength(1);
+    expect(loaded[0].name).toBe('Vera');
+    expect(loaded[0].history).toEqual([]);
+    expect(loaded[0].keyStats).toEqual({});
+    // reescrito como v2 y v1 eliminado
+    expect(localStorage.getItem('mecanopiratas:v2')).toBeTruthy();
+    expect(localStorage.getItem('mecanopiratas:v1')).toBeNull();
+  });
+
+  it('v1 corrupto durante la migración → []', () => {
+    localStorage.setItem('mecanopiratas:v1', '{rota');
     expect(loadProfiles()).toEqual([]);
   });
 
