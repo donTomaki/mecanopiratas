@@ -7,6 +7,7 @@ import { renderLevel } from './screens/level';
 import { renderResults } from './screens/results';
 import { renderProgress } from './screens/progress';
 import { renderShop } from './screens/shop';
+import { renderParents } from './screens/parents';
 
 const app = document.querySelector<HTMLDivElement>('#app')!;
 
@@ -17,7 +18,11 @@ const screens: Record<ScreenName, Screen> = {
   results: renderResults,
   progress: renderProgress,
   shop: renderShop,
+  parents: renderParents,
 };
+
+/** Pantallas que funcionan sin perfil seleccionado. */
+const PROFILE_FREE: ScreenName[] = ['profiles', 'parents'];
 
 let cleanup: (() => void) | null = null;
 
@@ -27,8 +32,8 @@ const ctx: Ctx = {
     cleanup?.();
     cleanup = null;
     app.innerHTML = '';
-    // Sin perfil solo tiene sentido la pantalla de perfiles
-    const target = ctx.state.profile || screen === 'profiles' ? screen : 'profiles';
+    // Sin perfil solo tienen sentido las pantallas que no lo requieren
+    const target = ctx.state.profile || PROFILE_FREE.includes(screen) ? screen : 'profiles';
     cleanup = screens[target](app, ctx, params) ?? null;
   },
   saveCurrentProfile(profile) {

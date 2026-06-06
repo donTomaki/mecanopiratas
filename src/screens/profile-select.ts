@@ -48,6 +48,11 @@ export function renderProfileSelect(root: HTMLElement, ctx: Ctx): void {
   grid.appendChild(newCard);
 
   screen.appendChild(grid);
+
+  const parentsLink = el('button', 'parents-link', '👨‍👩‍👧 Zona de padres');
+  parentsLink.addEventListener('click', () => ctx.go('parents'));
+  screen.appendChild(parentsLink);
+
   root.appendChild(screen);
 }
 

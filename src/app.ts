@@ -1,6 +1,6 @@
 import type { Profile } from './core/types';
 
-export type ScreenName = 'profiles' | 'map' | 'level' | 'results' | 'progress' | 'shop';
+export type ScreenName = 'profiles' | 'map' | 'level' | 'results' | 'progress' | 'shop' | 'parents';
 
 export interface LevelParams {
   islandId: number;
