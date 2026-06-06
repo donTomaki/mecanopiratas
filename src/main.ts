@@ -42,4 +42,8 @@ const ctx: Ctx = {
   },
 };
 
+// Mejor esfuerzo: pedir almacenamiento persistente para que el navegador
+// no purgue el progreso (localStorage) por presión de espacio en disco.
+void navigator.storage?.persist?.();
+
 ctx.go('profiles');
