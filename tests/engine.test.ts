@@ -58,6 +58,21 @@ describe('ExerciseEngine', () => {
     expect(e.snapshot().ppm).toBe(40); // 2 chars en 3 s
   });
 
+  it('cuenta aciertos y fallos por carácter esperado y expone elapsedMs', () => {
+    let t = 0;
+    const e = new ExerciseEngine(calm, () => t); // text: 'fj f'
+    e.handleChar('x'); // fallo esperando 'f'
+    e.handleChar('f'); // acierto 'f'
+    e.handleChar('x'); // fallo esperando 'j'
+    e.handleChar('x'); // fallo esperando 'j'
+    e.handleChar('j'); // acierto 'j'
+    t = 5000;
+    const s = e.snapshot();
+    expect(s.errorsByChar).toEqual({ f: 1, j: 2 });
+    expect(s.hitsByChar).toEqual({ f: 1, j: 1 });
+    expect(s.elapsedMs).toBe(5000);
+  });
+
   it('ignora teclas no imprimibles', () => {
     const e = new ExerciseEngine(calm);
     expect(e.handleChar('Shift')).toBe('ignored');

@@ -14,6 +14,9 @@ export interface EngineSnapshot {
   accuracy: number;
   ppm: number;
   progress: number;         // 0-1
+  elapsedMs: number;
+  hitsByChar: Record<string, number>;   // aciertos por carácter esperado
+  errorsByChar: Record<string, number>; // fallos por carácter esperado
 }
 
 const INITIAL_HEARTS = 3;
@@ -27,6 +30,8 @@ export class ExerciseEngine {
   private startedAt: number | null = null;
   private endedAt: number | null = null;
   private failed = false;
+  private hitsByChar: Record<string, number> = {};
+  private errorsByChar: Record<string, number> = {};
 
   constructor(
     private exercise: Exercise,
@@ -46,7 +51,9 @@ export class ExerciseEngine {
     if (this.startedAt === null) this.startedAt = this.now();
     this.total++;
 
-    if (char === this.exercise.text[this.pos]) {
+    const expected = this.exercise.text[this.pos];
+    if (char === expected) {
+      this.hitsByChar[expected] = (this.hitsByChar[expected] ?? 0) + 1;
       this.correct++;
       this.pos++;
       if (this.pos >= this.exercise.text.length) {
@@ -56,6 +63,7 @@ export class ExerciseEngine {
       return 'correct';
     }
 
+    this.errorsByChar[expected] = (this.errorsByChar[expected] ?? 0) + 1;
     if (this.hearts !== null) {
       this.hearts--;
       if (this.hearts <= 0) {
@@ -81,6 +89,9 @@ export class ExerciseEngine {
       accuracy: accuracy(this.correct, this.total),
       ppm: ppm(this.correct, elapsed),
       progress: this.pos / this.exercise.text.length,
+      elapsedMs: elapsed,
+      hitsByChar: { ...this.hitsByChar },
+      errorsByChar: { ...this.errorsByChar },
     };
   }
 }
