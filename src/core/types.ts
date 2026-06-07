@@ -1,3 +1,5 @@
+import type { ThemeId } from '../data/themes/types';
+
 export type Hand = 'left' | 'right';
 export type Finger = 'pinky' | 'ring' | 'middle' | 'index' | 'thumb';
 
@@ -63,6 +65,7 @@ export interface Profile {
   id: string;
   name: string;
   avatar: string;                          // emoji
+  theme: ThemeId;                          // tema activo (cosmético)
   doubloons: number;
   islands: Record<number, IslandProgress>;
   ownedItems: string[];                    // ids de shop
