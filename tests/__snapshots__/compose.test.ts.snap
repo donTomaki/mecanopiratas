@@ -1,6 +1,6 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`regresión piratas (fase 1: captura) > snapshot del contenido pirata actual 1`] = `
+exports[`regresión piratas > buildIslands(pirates) reproduce el contenido pirata original 1`] = `
 [
   {
     "emoji": "🏖️",
