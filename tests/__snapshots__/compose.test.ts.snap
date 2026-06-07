@@ -1,0 +1,486 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`regresión piratas (fase 1: captura) > snapshot del contenido pirata actual 1`] = `
+[
+  {
+    "emoji": "🏖️",
+    "exercises": [
+      {
+        "id": "1-1",
+        "mode": "calm",
+        "text": "fff jjj fff jjj fj fj",
+        "title": "Los dedos guía",
+      },
+      {
+        "id": "1-2",
+        "mode": "calm",
+        "text": "ff jj jf jf fj ffj fj fff",
+        "title": "Mezcla de F y J",
+      },
+      {
+        "id": "1-3",
+        "mode": "race",
+        "text": "fj jf ff jj fj jf",
+        "title": "¡Carrera a la playa!",
+      },
+    ],
+    "id": 1,
+    "name": "Playa de la Posición Base",
+    "newKeys": [
+      "f",
+      "j",
+    ],
+    "story": "¡Bienvenido a bordo, grumete! Pon los dedos índice sobre la F y la J: son tus teclas guía, ¡tócalas y nota las marcas!",
+  },
+  {
+    "emoji": "⛱️",
+    "exercises": [
+      {
+        "id": "2-1",
+        "mode": "calm",
+        "text": "ddd kkk ddd kkk dk dk",
+        "title": "Llegan D y K",
+      },
+      {
+        "id": "2-2",
+        "mode": "calm",
+        "text": "kj dd jfj jdj jd jdf djf dkk",
+        "title": "Mezcla pirata",
+      },
+      {
+        "id": "2-3",
+        "mode": "race",
+        "text": "dk fj kd jf dd kk fj",
+        "title": "¡Carrera a la cala!",
+      },
+    ],
+    "id": 2,
+    "name": "Cala de los Índices",
+    "newKeys": [
+      "d",
+      "k",
+    ],
+    "story": "Los dedos corazón entran en acción: la D y la K viven justo al lado de tus teclas guía.",
+  },
+  {
+    "emoji": "🌊",
+    "exercises": [
+      {
+        "id": "3-1",
+        "mode": "calm",
+        "text": "sss lll sss lll sl sl",
+        "title": "Llegan S y L",
+      },
+      {
+        "id": "3-2",
+        "mode": "calm",
+        "text": "ld dlk ldf jl jff jl kk jfj",
+        "title": "Mezcla pirata",
+      },
+      {
+        "id": "3-3",
+        "mode": "race",
+        "text": "sl dk fj ls kd jf sl",
+        "title": "¡Carrera a la bahía!",
+      },
+    ],
+    "id": 3,
+    "name": "Bahía Central",
+    "newKeys": [
+      "s",
+      "l",
+    ],
+    "story": "Los dedos anulares se estrenan con la S y la L. ¡Tu tripulación de dedos crece!",
+  },
+  {
+    "emoji": "🏝️",
+    "exercises": [
+      {
+        "id": "4-1",
+        "mode": "calm",
+        "text": "aaa ñññ aaa ñññ añ añ",
+        "title": "Llegan A y Ñ",
+      },
+      {
+        "id": "4-2",
+        "mode": "calm",
+        "text": "dñ kj ññ ll laa ñj ñdñ sk da",
+        "title": "Toda la fila central",
+      },
+      {
+        "id": "4-3",
+        "mode": "calm",
+        "text": "asa sal las sala salsa falda salada lasaña",
+        "title": "Primeras palabras",
+      },
+      {
+        "id": "4-4",
+        "mode": "race",
+        "text": "sal a la sala salsa salada",
+        "title": "¡Carrera a la isla!",
+      },
+    ],
+    "id": 4,
+    "name": "Isla de la Fila Central",
+    "newKeys": [
+      "a",
+      "ñ",
+    ],
+    "story": "Los meñiques completan la fila central con la A y la Ñ. ¡Ya puedes escribir tus primeras palabras de verdad!",
+  },
+  {
+    "emoji": "🪸",
+    "exercises": [
+      {
+        "id": "5-1",
+        "mode": "calm",
+        "text": "ggg hhh ggg hhh gh gh",
+        "title": "Llegan G y H",
+      },
+      {
+        "id": "5-2",
+        "mode": "calm",
+        "text": "hf gag fa ffh ggg fjf hf ñañ jj",
+        "title": "Mezcla pirata",
+      },
+      {
+        "id": "5-3",
+        "mode": "calm",
+        "text": "hada gasa alga gala salga halaga",
+        "title": "Palabras del arrecife",
+      },
+      {
+        "id": "5-4",
+        "mode": "race",
+        "text": "la hada salga a la gala",
+        "title": "¡Carrera al arrecife!",
+      },
+    ],
+    "id": 5,
+    "name": "Arrecife G-H",
+    "newKeys": [
+      "g",
+      "h",
+    ],
+    "story": "Estira los índices hacia el centro: la G y la H custodian el corazón del teclado.",
+  },
+  {
+    "emoji": "⛰️",
+    "exercises": [
+      {
+        "id": "6-1",
+        "mode": "calm",
+        "text": "eee iii eee iii ei ei",
+        "title": "Llegan E e I",
+      },
+      {
+        "id": "6-2",
+        "mode": "calm",
+        "text": "ie dl eed les is ei sk sdk ll",
+        "title": "Saltos arriba",
+      },
+      {
+        "id": "6-3",
+        "mode": "calm",
+        "text": "seda isla idea fiel salida iglesia aldeas",
+        "title": "Palabras del acantilado",
+      },
+      {
+        "id": "6-4",
+        "mode": "race",
+        "text": "la salida de la isla es la idea",
+        "title": "¡Carrera al acantilado!",
+      },
+    ],
+    "id": 6,
+    "name": "Acantilado Superior",
+    "newKeys": [
+      "e",
+      "i",
+    ],
+    "story": "¡Toca subir! Los dedos corazón saltan a la fila de arriba para alcanzar la E y la I.",
+  },
+  {
+    "emoji": "🕳️",
+    "exercises": [
+      {
+        "id": "7-1",
+        "mode": "calm",
+        "text": "rrr uuu rrr uuu ru ru",
+        "title": "Llegan R y U",
+      },
+      {
+        "id": "7-2",
+        "mode": "calm",
+        "text": "uj euj er feu fjf ie rer re jji",
+        "title": "Mezcla pirata",
+      },
+      {
+        "id": "7-3",
+        "mode": "calm",
+        "text": "risa rueda jugar lugar dura fresa aguja",
+        "title": "Palabras de la cueva",
+      },
+      {
+        "id": "7-4",
+        "mode": "race",
+        "text": "la fresa dura es del lugar",
+        "title": "¡Carrera a la cueva!",
+      },
+    ],
+    "id": 7,
+    "name": "Cueva R-U",
+    "newKeys": [
+      "r",
+      "u",
+    ],
+    "story": "En la cueva resuenan la R y la U. Los índices suben a explorarla con valentía.",
+  },
+  {
+    "emoji": "🗻",
+    "exercises": [
+      {
+        "id": "8-1",
+        "mode": "calm",
+        "text": "ttt yyy ttt yyy ty ty",
+        "title": "Llegan T e Y",
+      },
+      {
+        "id": "8-2",
+        "mode": "calm",
+        "text": "yt try yu tuu uy ugr ru tg gr",
+        "title": "Mezcla pirata",
+      },
+      {
+        "id": "8-3",
+        "mode": "calm",
+        "text": "tarta yate fruta tierra gata ayuda rey tigre",
+        "title": "Palabras del monte",
+      },
+      {
+        "id": "8-4",
+        "mode": "race",
+        "text": "el rey del yate trae la tarta",
+        "title": "¡Carrera al monte!",
+      },
+    ],
+    "id": 8,
+    "name": "Monte T-Y",
+    "newKeys": [
+      "t",
+      "y",
+    ],
+    "story": "Desde la cima del monte se ven la T y la Y. ¡Tus índices ya dominan media montaña!",
+  },
+  {
+    "emoji": "🌴",
+    "exercises": [
+      {
+        "id": "9-1",
+        "mode": "calm",
+        "text": "qqq ppp www ooo qp wo",
+        "title": "Llegan Q, W, O y P",
+      },
+      {
+        "id": "9-2",
+        "mode": "calm",
+        "text": "oa os ol sa qa llñ ño osq as",
+        "title": "Mezcla pirata",
+      },
+      {
+        "id": "9-3",
+        "mode": "calm",
+        "text": "oro pulpo queso espada puerta pirata loro tesoro playa perla",
+        "title": "Palabras de la selva",
+      },
+      {
+        "id": "9-4",
+        "mode": "race",
+        "text": "el pirata guarda el tesoro de oro",
+        "title": "¡Carrera por la selva!",
+      },
+    ],
+    "id": 9,
+    "name": "Selva Q-P, W-O",
+    "newKeys": [
+      "q",
+      "w",
+      "o",
+      "p",
+    ],
+    "story": "La selva esconde las últimas letras de arriba: Q, W, O y P. ¡Meñiques y anulares al rescate!",
+  },
+  {
+    "emoji": "🐊",
+    "exercises": [
+      {
+        "id": "10-1",
+        "mode": "calm",
+        "text": "vvv mmm ccc bbb vm cb",
+        "title": "Llegan V, M, C y B",
+      },
+      {
+        "id": "10-2",
+        "mode": "calm",
+        "text": "cm jee bi vvf ef mmf mm eii viv",
+        "title": "Mezcla pirata",
+      },
+      {
+        "id": "10-3",
+        "mode": "calm",
+        "text": "barco mapa cofre vela mar cueva marea brisa remo bote",
+        "title": "Palabras del pantano",
+      },
+      {
+        "id": "10-4",
+        "mode": "race",
+        "text": "el barco lleva el cofre del tesoro",
+        "title": "¡Carrera por el pantano!",
+      },
+    ],
+    "id": 10,
+    "name": "Pantano Inferior",
+    "newKeys": [
+      "v",
+      "m",
+      "c",
+      "b",
+    ],
+    "story": "Cuidado al bajar al pantano: la V, la M, la C y la B viven en la fila de abajo.",
+  },
+  {
+    "emoji": "🌋",
+    "exercises": [
+      {
+        "id": "11-1",
+        "mode": "calm",
+        "text": "zzz xxx nnn zx zn xn",
+        "title": "Llegan Z, X y N",
+      },
+      {
+        "id": "11-2",
+        "mode": "calm",
+        "text": "un cofre lleno de monedas de oro.",
+        "title": "Frases con chispa",
+      },
+      {
+        "id": "11-3",
+        "mode": "calm",
+        "text": "el zorro nada, la foca salta.",
+        "title": "Más frases",
+      },
+      {
+        "id": "11-4",
+        "mode": "race",
+        "text": "el pirata navega con su mapa azul.",
+        "title": "¡Carrera al volcán!",
+      },
+    ],
+    "id": 11,
+    "name": "Volcán Z-N",
+    "newKeys": [
+      "z",
+      "x",
+      "n",
+      ",",
+      ".",
+    ],
+    "story": "¡El volcán retumba! Con la Z, la X, la N, la coma y el punto ya conoces todas las letras.",
+  },
+  {
+    "emoji": "🛕",
+    "exercises": [
+      {
+        "id": "12-1",
+        "mode": "calm",
+        "text": "Vera Mar Isla Tesoro Pirata Paco",
+        "title": "Nombres propios",
+      },
+      {
+        "id": "12-2",
+        "mode": "calm",
+        "text": "El loro de Vera habla mucho.",
+        "title": "Frases con mayúscula",
+      },
+      {
+        "id": "12-3",
+        "mode": "race",
+        "text": "La Isla del Tesoro es de Vera.",
+        "title": "¡Carrera al templo!",
+      },
+    ],
+    "id": 12,
+    "name": "Templo de las Mayúsculas",
+    "newKeys": [
+      "⇧",
+    ],
+    "story": "En el templo aprenderás el poder de las MAYÚSCULAS: mantén pulsada la tecla Shift con el meñique libre.",
+  },
+  {
+    "emoji": "💎",
+    "exercises": [
+      {
+        "id": "13-1",
+        "mode": "calm",
+        "text": "mamá papá café sofá bebé",
+        "title": "Palabras con tilde",
+      },
+      {
+        "id": "13-2",
+        "mode": "calm",
+        "text": "¿dónde está el tesoro?",
+        "title": "Preguntas piratas",
+      },
+      {
+        "id": "13-3",
+        "mode": "race",
+        "text": "¡tierra a la vista! el capitán navegó.",
+        "title": "¡Carrera a la gruta!",
+      },
+    ],
+    "id": 13,
+    "name": "Gruta de los Acentos",
+    "newKeys": [
+      "´",
+      "¿",
+      "?",
+      "¡",
+      "!",
+    ],
+    "story": "La gruta brilla con tildes y signos mágicos: pulsa la tecla ´ y después la vocal para acentuarla.",
+  },
+  {
+    "emoji": "🏆",
+    "exercises": [
+      {
+        "id": "14-1",
+        "mode": "calm",
+        "text": "el valiente pirata busca el tesoro escondido.",
+        "title": "La gran travesía",
+      },
+      {
+        "id": "14-2",
+        "mode": "calm",
+        "text": "Vera y su loro navegan hacia la isla final.",
+        "title": "Rumbo final",
+      },
+      {
+        "id": "14-3",
+        "mode": "calm",
+        "text": "¿lo tienes todo listo? ¡zarpamos!",
+        "title": "¿Preparado?",
+      },
+      {
+        "id": "14-4",
+        "mode": "race",
+        "text": "¡lo conseguiste! eres el gran pirata del teclado.",
+        "title": "¡El Tesoro Legendario!",
+      },
+    ],
+    "id": 14,
+    "name": "Isla del Tesoro Legendario",
+    "newKeys": [],
+    "story": "¡Has llegado al final del mapa! Demuestra todo lo aprendido y el Tesoro Legendario será tuyo.",
+  },
+]
+`;
