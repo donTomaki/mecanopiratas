@@ -15,7 +15,7 @@ export function renderShop(root: HTMLElement, ctx: Ctx): void {
   screen.appendChild(el('p', '', `Gasta tus ${theme.currency.name} en vehículos y mascotas para presumir en el mapa.`));
 
   const sections: { title: string; kind: ShopItem['kind'] }[] = [
-    { title: '⛵ Barcos', kind: 'ship' },
+    { title: '🚢 Vehículos', kind: 'ship' },
     { title: '🐾 Mascotas', kind: 'pet' },
   ];
 

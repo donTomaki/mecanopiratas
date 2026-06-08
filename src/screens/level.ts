@@ -37,7 +37,7 @@ export function renderLevel(root: HTMLElement, ctx: Ctx, params?: ScreenParams):
   const scene = el('div', 'sea-scene');
   const track = el('div', 'sea-track');
   const ship = el('span', 'sea-ship', shipEmoji(theme, profile.activeShip));
-  const goal = el('span', 'sea-goal', `${island.emoji}💰`);
+  const goal = el('span', 'sea-goal', `${island.emoji}${theme.currency.emoji}`);
   track.append(ship, goal);
   const progressTrack = el('div', 'progress-track');
   const progressFill = el('div', 'progress-fill');

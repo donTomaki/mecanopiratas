@@ -17,7 +17,8 @@ export function renderResults(root: HTMLElement, ctx: Ctx, params?: ScreenParams
   const hitsByChar = params?.hitsByChar ?? {};
   const errorsByChar = params?.errorsByChar ?? {};
 
-  const island = buildIsland(getTheme(ctx.state.profile!.theme), islandId);
+  const theme = getTheme(profile.theme);
+  const island = buildIsland(theme, islandId);
   const exercise = island.exercises[exerciseIndex];
   const screen = el('div', 'results-screen');
 
@@ -57,7 +58,7 @@ export function renderResults(root: HTMLElement, ctx: Ctx, params?: ScreenParams
   const justCompletedIsland = !wasCompleted && islandCompleted(updated, islandId);
   const isFinalIsland = islandId === 14;
 
-  screen.appendChild(el('div', 'results-chest', justCompletedIsland ? '🎁' : '💰'));
+  screen.appendChild(el('div', 'results-chest', justCompletedIsland ? '🎁' : theme.currency.emoji));
   screen.appendChild(el('h2', '', justCompletedIsland ? `¡${island.name} conquistada!` : '¡Ejercicio superado!'));
 
   if (justCompletedIsland) {
@@ -85,7 +86,7 @@ export function renderResults(root: HTMLElement, ctx: Ctx, params?: ScreenParams
     return card;
   };
   stats.append(
-    stat(`+${reward} 💰`, 'doblones ganados'),
+    stat(`+${reward} ${theme.currency.emoji}`, `${theme.currency.name} ganados`),
     stat(`${accuracy}%`, 'puntería'),
     stat(`${ppm}`, 'rapidez (letras por minuto)'),
   );

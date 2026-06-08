@@ -6,7 +6,8 @@ import { el, header, totalStars } from '../ui/components';
 
 export function renderProgress(root: HTMLElement, ctx: Ctx): void {
   const profile = ctx.state.profile!;
-  const ISLANDS = buildIslands(getTheme(profile.theme));
+  const theme = getTheme(profile.theme);
+  const ISLANDS = buildIslands(theme);
   root.appendChild(header(profile, ctx));
 
   const screen = el('div', 'progress-screen');
@@ -25,7 +26,7 @@ export function renderProgress(root: HTMLElement, ctx: Ctx): void {
   stats.append(
     stat(`${completedCount}/14`, 'islas conquistadas'),
     stat(`⭐ ${totalStars(profile)}`, 'estrellas'),
-    stat(`💰 ${profile.doubloons}`, 'doblones'),
+    stat(`${theme.currency.emoji} ${profile.doubloons}`, theme.currency.name),
     stat(`${bestAccuracy}%`, 'mejor puntería'),
     stat(`${bestPpm}`, 'mejor rapidez (letras por minuto)'),
   );
