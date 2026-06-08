@@ -8,6 +8,8 @@ import { renderResults } from './screens/results';
 import { renderProgress } from './screens/progress';
 import { renderShop } from './screens/shop';
 import { renderParents } from './screens/parents';
+import { applyTheme, resetPalette } from './services/palette';
+import { getTheme } from './data/themes/registry';
 
 const app = document.querySelector<HTMLDivElement>('#app')!;
 
@@ -34,6 +36,8 @@ const ctx: Ctx = {
     app.innerHTML = '';
     // Sin perfil solo tienen sentido las pantallas que no lo requieren
     const target = ctx.state.profile || PROFILE_FREE.includes(screen) ? screen : 'profiles';
+    if (ctx.state.profile && target !== 'profiles') applyTheme(getTheme(ctx.state.profile.theme));
+    else resetPalette();
     cleanup = screens[target](app, ctx, params) ?? null;
   },
   saveCurrentProfile(profile) {

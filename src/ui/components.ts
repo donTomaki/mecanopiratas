@@ -1,6 +1,7 @@
 import type { Ctx } from '../app';
 import type { Profile } from '../core/types';
 import { sfx } from '../services/audio';
+import { getTheme } from '../data/themes/registry';
 
 /** Crea un elemento con clase y texto opcionales. */
 export function el<K extends keyof HTMLElementTagNameMap>(
@@ -30,10 +31,11 @@ export function header(profile: Profile, ctx: Ctx): HTMLElement {
 
   const who = el('div', 'badge profile-badge');
   who.append(el('span', 'avatar', profile.avatar), el('span', '', profile.name));
-  who.title = 'Cambiar de pirata';
+  who.title = 'Cambiar de jugador';
   who.addEventListener('click', () => ctx.go('profiles'));
 
-  const doubloons = el('div', 'badge', `💰 ${profile.doubloons}`);
+  const theme = getTheme(profile.theme);
+  const doubloons = el('div', 'badge', `${theme.currency.emoji} ${profile.doubloons}`);
 
   const nav = el('nav', 'nav-buttons');
   const navBtn = (label: string, title: string, screen: 'map' | 'progress' | 'shop') => {
@@ -45,7 +47,7 @@ export function header(profile: Profile, ctx: Ctx): HTMLElement {
   nav.append(
     navBtn('🗺️ Mapa', 'Mapa de la aventura', 'map'),
     navBtn('📈 Progreso', 'Mi progreso', 'progress'),
-    navBtn('🛒 Mercado', 'Mercado Pirata', 'shop'),
+    navBtn('🛒 Mercado', 'Mercado', 'shop'),
   );
 
   // Interruptores de sonido y voz (persisten en el perfil)
