@@ -2,15 +2,16 @@
 
 Aplicación web gamificada de mecanografía para niños de 6 a 10 años. Aprende a
 posicionar las manos y los dedos en un teclado **QWERTY español** y gana
-velocidad avanzando por un mapa pirata de **14 islas** hasta encontrar el
-Tesoro Legendario.
+velocidad avanzando por un mapa de **14 niveles** con una temática a elegir:
+piratas, espacio, mundo mágico o naturaleza.
 
 ## Características
 
+- 🎨 **Cuatro temáticas** en pie de igualdad — 🏴‍☠️ piratas, 🚀 espacio, 🦄 mundo mágico y 🌿 naturaleza — elegibles al crear el perfil y cambiables en cualquier momento desde la cabecera. Cada una cambia colores, textos, palabras de práctica, moneda y tienda; el progreso se comparte.
 - 🗺️ **Mapa de aventura** con 14 islas que se desbloquean en orden — cada isla enseña teclas nuevas (de la fila central a tildes y mayúsculas).
 - ⌨️ **Teclado virtual** con la alineación escalonada de un teclado físico ES, tecla objetivo iluminada y **manos guía** que señalan el dedo correcto.
 - 🐌 **Modo sin prisa** (solo precisión) y 🏁 **carreras** con corazones para introducir la velocidad gradualmente.
-- ⭐ Estrellas por precisión, 💰 doblones, y un 🛒 **Mercado Pirata** con barcos y mascotas.
+- ⭐ Estrellas por precisión, moneda temática y una 🛒 **tienda** con coleccionables según la temática.
 - 👧👦 **Perfiles locales** (varios hermanos en el mismo ordenador) con progreso individual, guardados en el navegador.
 - 🔊 Efectos de sonido sintetizados y 🗣️ voz en español (desactivables).
 
