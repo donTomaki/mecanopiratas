@@ -1,7 +1,8 @@
 import type { Ctx } from '../app';
 import type { Island } from '../core/types';
-import { ISLANDS } from '../data/islands';
+import { buildIslands } from '../data/compose';
 import { shipEmoji, getShopItem } from '../data/shop';
+import { getTheme } from '../data/themes/registry';
 import { isIslandUnlocked, islandCompleted } from '../core/progression';
 import { speak } from '../services/speech';
 import { el, header } from '../ui/components';
@@ -14,6 +15,8 @@ const POSITIONS: [number, number][] = [
 
 export function renderMap(root: HTMLElement, ctx: Ctx): void {
   const profile = ctx.state.profile!;
+  const theme = getTheme(profile.theme);
+  const ISLANDS = buildIslands(theme);
   root.appendChild(header(profile, ctx));
 
   const sea = el('div', 'map-sea');
@@ -52,13 +55,13 @@ export function renderMap(root: HTMLElement, ctx: Ctx): void {
 
   // Barco del jugador junto a la isla actual (+ mascota si la hay)
   const [shipLeft, shipTop] = POSITIONS[current.id - 1];
-  const ship = el('div', 'map-ship', shipEmoji(profile.activeShip));
+  const ship = el('div', 'map-ship', shipEmoji(theme, profile.activeShip));
   ship.style.left = `${shipLeft + 7}%`;
   ship.style.top = `${shipTop + 9}%`;
   sea.appendChild(ship);
 
   if (profile.activePet) {
-    const pet = el('div', 'map-pet', getShopItem(profile.activePet)?.emoji ?? '');
+    const pet = el('div', 'map-pet', getShopItem(theme, profile.activePet)?.emoji ?? '');
     pet.style.left = `${shipLeft + 12}%`;
     pet.style.top = `${shipTop + 11}%`;
     sea.appendChild(pet);

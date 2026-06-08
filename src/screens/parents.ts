@@ -1,6 +1,6 @@
 import type { Ctx } from '../app';
 import type { Profile } from '../core/types';
-import { ISLANDS } from '../data/islands';
+import { STAGES } from '../data/skeleton';
 import { islandCompleted } from '../core/progression';
 import { meanAccuracy, minutesPerDay, recentPpm, weakKeys } from '../core/parents-stats';
 import { loadProfiles } from '../services/storage';
@@ -36,7 +36,7 @@ function profileCard(profile: Profile): HTMLElement {
   card.appendChild(el('h3', '', `${profile.avatar} ${profile.name}`));
 
   // --- resumen ---
-  const completedCount = ISLANDS.filter((isl) => islandCompleted(profile, isl.id)).length;
+  const completedCount = STAGES.filter((isl) => islandCompleted(profile, isl.id)).length;
   const accuracy = meanAccuracy(profile.history);
   const bestPpm = profile.history.length
     ? Math.max(...profile.history.map((e) => e.ppm))

@@ -1,6 +1,6 @@
 import type { ExerciseResult, HistoryEntry, IslandProgress, KeyStat, Profile } from './types';
 import { starsFor } from './metrics';
-import { getIsland } from '../data/islands';
+import { getStage } from '../data/skeleton';
 
 /** La isla 1 siempre; las demás requieren ≥1 estrella en la anterior. */
 export function isIslandUnlocked(profile: Profile, islandId: number): boolean {
@@ -19,8 +19,8 @@ export function doubloonReward(accuracy: number, firstTime: boolean): number {
 export function islandCompleted(profile: Profile, islandId: number): boolean {
   const progress = profile.islands[islandId];
   if (!progress) return false;
-  const island = getIsland(islandId);
-  return island.exercises.every((ex) => progress.completedExercises.includes(ex.id));
+  const stage = getStage(islandId);
+  return stage.exercises.every((ex) => progress.completedExercises.includes(ex.id));
 }
 
 const emptyProgress = (): IslandProgress => ({
@@ -54,10 +54,10 @@ export function applyExerciseResult(
     bestPpm: Math.max(previous.bestPpm, result.ppm),
   };
 
-  const island = getIsland(islandId);
-  const allDone = island.exercises.every((ex) => progress.completedExercises.includes(ex.id));
+  const stage = getStage(islandId);
+  const allDone = stage.exercises.every((ex) => progress.completedExercises.includes(ex.id));
   if (allDone) {
-    const accuracies = island.exercises.map((ex) => progress.exerciseAccuracy[ex.id] ?? 0);
+    const accuracies = stage.exercises.map((ex) => progress.exerciseAccuracy[ex.id] ?? 0);
     const mean = accuracies.reduce((a, b) => a + b, 0) / accuracies.length;
     progress.stars = Math.max(previous.stars, starsFor(mean)) as IslandProgress['stars'];
   }

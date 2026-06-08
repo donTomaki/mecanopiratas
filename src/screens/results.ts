@@ -1,6 +1,7 @@
 import type { Ctx, ScreenParams } from '../app';
 import { applyExerciseResult, doubloonReward, islandCompleted } from '../core/progression';
-import { getIsland } from '../data/islands';
+import { buildIsland } from '../data/compose';
+import { getTheme } from '../data/themes/registry';
 import { sfx } from '../services/audio';
 import { speak } from '../services/speech';
 import { bigButton, el } from '../ui/components';
@@ -16,7 +17,7 @@ export function renderResults(root: HTMLElement, ctx: Ctx, params?: ScreenParams
   const hitsByChar = params?.hitsByChar ?? {};
   const errorsByChar = params?.errorsByChar ?? {};
 
-  const island = getIsland(islandId);
+  const island = buildIsland(getTheme(ctx.state.profile!.theme), islandId);
   const exercise = island.exercises[exerciseIndex];
   const screen = el('div', 'results-screen');
 

@@ -1,10 +1,12 @@
 import type { Ctx } from '../app';
-import { ISLANDS } from '../data/islands';
+import { buildIslands } from '../data/compose';
+import { getTheme } from '../data/themes/registry';
 import { islandCompleted } from '../core/progression';
 import { el, header, totalStars } from '../ui/components';
 
 export function renderProgress(root: HTMLElement, ctx: Ctx): void {
   const profile = ctx.state.profile!;
+  const ISLANDS = buildIslands(getTheme(profile.theme));
   root.appendChild(header(profile, ctx));
 
   const screen = el('div', 'progress-screen');

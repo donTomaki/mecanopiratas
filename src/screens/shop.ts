@@ -1,15 +1,18 @@
 import type { Ctx } from '../app';
-import { SHOP_ITEMS, type ShopItem } from '../data/shop';
+import { themeShop, type ShopItem } from '../data/shop';
+import { getTheme } from '../data/themes/registry';
 import { sfx } from '../services/audio';
 import { el, header } from '../ui/components';
 
 export function renderShop(root: HTMLElement, ctx: Ctx): void {
   const profile = ctx.state.profile!;
+  const theme = getTheme(profile.theme);
+  const items = themeShop(theme);
   root.appendChild(header(profile, ctx));
 
   const screen = el('div');
-  screen.appendChild(el('h2', '', '🛒 Mercado Pirata'));
-  screen.appendChild(el('p', '', 'Gasta tus doblones en barcos y mascotas para presumir en el mapa.'));
+  screen.appendChild(el('h2', '', '🛒 Mercado'));
+  screen.appendChild(el('p', '', `Gasta tus ${theme.currency.name} en vehículos y mascotas para presumir en el mapa.`));
 
   const sections: { title: string; kind: ShopItem['kind'] }[] = [
     { title: '⛵ Barcos', kind: 'ship' },
@@ -20,7 +23,7 @@ export function renderShop(root: HTMLElement, ctx: Ctx): void {
     screen.appendChild(el('h3', '', section.title));
     const grid = el('div', 'shop-grid');
 
-    for (const item of SHOP_ITEMS.filter((i) => i.kind === section.kind)) {
+    for (const item of items.filter((i) => i.kind === section.kind)) {
       const card = el('div', 'shop-card');
       card.append(
         el('div', 'item-emoji', item.emoji),
@@ -55,10 +58,10 @@ export function renderShop(root: HTMLElement, ctx: Ctx): void {
           ctx.go('shop');
         });
       } else {
-        button.textContent = `${item.price} 💰`;
+        button.textContent = `${item.price} ${theme.currency.emoji}`;
         if (profile.doubloons < item.price) {
           button.disabled = true;
-          button.title = 'Te faltan doblones: ¡sigue jugando!';
+          button.title = `Te faltan ${theme.currency.name}: ¡sigue jugando!`;
         } else {
           button.addEventListener('click', () => {
             sfx.enabled = profile.settings.sound;

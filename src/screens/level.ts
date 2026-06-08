@@ -1,7 +1,8 @@
 import type { Ctx, ScreenParams } from '../app';
 import { ExerciseEngine } from '../core/engine';
-import { getIsland } from '../data/islands';
+import { buildIsland } from '../data/compose';
 import { shipEmoji } from '../data/shop';
+import { getTheme } from '../data/themes/registry';
 import { findKeyForChar, fingerName } from '../data/keyboard-es';
 import { sfx } from '../services/audio';
 import { speak } from '../services/speech';
@@ -12,7 +13,8 @@ export function renderLevel(root: HTMLElement, ctx: Ctx, params?: ScreenParams):
   const profile = ctx.state.profile!;
   const islandId = params?.islandId ?? 1;
   const exerciseIndex = params?.exerciseIndex ?? 0;
-  const island = getIsland(islandId);
+  const theme = getTheme(ctx.state.profile!.theme);
+  const island = buildIsland(theme, islandId);
   const exercise = island.exercises[exerciseIndex];
   if (!exercise) {
     ctx.go('map');
@@ -34,7 +36,7 @@ export function renderLevel(root: HTMLElement, ctx: Ctx, params?: ScreenParams):
   // --- escena del mar ---
   const scene = el('div', 'sea-scene');
   const track = el('div', 'sea-track');
-  const ship = el('span', 'sea-ship', shipEmoji(profile.activeShip));
+  const ship = el('span', 'sea-ship', shipEmoji(theme, profile.activeShip));
   const goal = el('span', 'sea-goal', `${island.emoji}💰`);
   track.append(ship, goal);
   const progressTrack = el('div', 'progress-track');

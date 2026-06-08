@@ -12,6 +12,7 @@ function makeProfile(overrides: Partial<Profile> = {}): Profile {
     id: 'p1',
     name: 'Vera',
     avatar: '🦜',
+    theme: 'pirates',
     doubloons: 0,
     islands: {},
     ownedItems: [],
