@@ -518,3 +518,26 @@ button {
 .theme-name { font-weight: bold; color: var(--ink); }
 .theme-swatch { display: flex; gap: 0.2rem; margin-top: 0.2rem; }
 .swatch-dot { width: 0.9rem; height: 0.9rem; border-radius: 50%; border: 1px solid rgba(0,0,0,0.15); }
+
+/* ---------- informe imprimible ---------- */
+.print-button { margin-top: 18px; }
+.print-report-head { display: none; }
+
+@media print {
+  /* ocultar todo y mostrar solo la tarjeta marcada */
+  body * { visibility: hidden; }
+  .print-target, .print-target * { visibility: visible; }
+  .print-target {
+    position: absolute; inset: 0; width: 100%;
+    margin: 0; border: none; box-shadow: none; background: #fff;
+  }
+  .print-target .print-button { display: none; }
+  .print-target .print-report-head {
+    display: block; margin-bottom: 12px;
+    border-bottom: 2px solid #333; padding-bottom: 8px;
+  }
+  .print-report-title { font-size: 1.3rem; font-weight: bold; }
+  .print-report-date { font-size: 0.9rem; color: #555; }
+  /* conservar los colores de las barras de los gráficos al imprimir */
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}

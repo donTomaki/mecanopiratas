@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { accuracy, ppm, starsFor } from '../src/core/metrics';
+import { accuracy, MAX_PPM, ppm, starsFor } from '../src/core/metrics';
 
 describe('metrics', () => {
   it('accuracy = correctas / pulsaciones totales', () => {
@@ -12,6 +12,14 @@ describe('metrics', () => {
     expect(ppm(60, 60_000)).toBe(60);
     expect(ppm(30, 30_000)).toBe(60);
     expect(ppm(10, 0)).toBe(0); // sin tiempo no hay velocidad
+  });
+
+  it('ppm tope: la escritura sintética/instantánea no supera MAX_PPM', () => {
+    expect(MAX_PPM).toBe(300);
+    expect(ppm(1000, 1)).toBe(MAX_PPM); // valor absurdo → tope
+    expect(ppm(300, 1)).toBe(MAX_PPM); // justo en el límite tras el cálculo
+    expect(ppm(150, 30_000)).toBe(300); // 300 lpm reales → sin recorte
+    expect(ppm(149, 30_000)).toBe(298); // por debajo del tope se respeta
   });
 
   it('estrellas: ≥97→3, ≥90→2, ≥80→1, si no 0', () => {

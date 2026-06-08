@@ -6,6 +6,8 @@ export const magic: Theme = {
   emoji: '🦄',
   currency: { name: 'estrellas', emoji: '🌟' },
   finalPrize: { name: 'Reino de Cristal', emoji: '🦄' },
+  // Brillo mágico: acorde mayor (Do-Mi-Sol), onda triangular cristalina.
+  sound: { ambient: { freqs: [130.81, 164.81, 196], wave: 'triangle', volume: 0.025 } },
   palette: {
     sand: '#f3e5ff', 'sand-dark': '#e7d4fb',
     sea: '#d8b4fe', 'sea-light': '#ede9fe', 'sea-deep': '#c084fc',

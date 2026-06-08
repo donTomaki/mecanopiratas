@@ -6,6 +6,8 @@ export const nature: Theme = {
   emoji: '🌿',
   currency: { name: 'semillas', emoji: '🌱' },
   finalPrize: { name: 'Jardín Secreto', emoji: '🌸' },
+  // Bosque cálido: quinta justa (Re-La), onda suave.
+  sound: { ambient: { freqs: [146.83, 220], wave: 'sine', volume: 0.028 } },
   palette: {
     sand: '#e8f5d0', 'sand-dark': '#d4ebb0',
     sea: '#a8d676', 'sea-light': '#c8e6a0', 'sea-deep': '#7cb342',

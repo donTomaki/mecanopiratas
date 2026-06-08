@@ -6,6 +6,8 @@ export const space: Theme = {
   emoji: '🚀',
   currency: { name: 'cristales', emoji: '💎' },
   finalPrize: { name: 'Planeta Dorado', emoji: '🪐' },
+  // Vacío etéreo: cuartas abiertas y agudas, muy tenue.
+  sound: { ambient: { freqs: [146.83, 196, 293.66], wave: 'sine', volume: 0.022 } },
   palette: {
     sand: '#2a2a4e', 'sand-dark': '#1f1f3d',
     sea: '#2c2c54', 'sea-light': '#474787', 'sea-deep': '#1b1b3a',

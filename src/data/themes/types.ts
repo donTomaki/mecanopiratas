@@ -29,9 +29,16 @@ export interface ShopItem {
   price: number;
 }
 
+/** Bucle ambiental sintetizado de un tema (acorde grave sostenido que «respira»). */
+export interface AmbientProfile {
+  freqs: number[];           // frecuencias (Hz) del acorde sostenido
+  wave?: OscillatorType;     // forma de onda (por defecto 'sine')
+  volume?: number;           // ganancia base 0-1 (por defecto 0.03)
+}
+
 export interface SoundProfile {
-  // Hueco para tematización sonora futura (no usado aún).
-  hitFreq?: number;
+  hitFreq?: number;          // hueco para tematización del acierto (no usado aún)
+  ambient?: AmbientProfile;  // fondo ambiental de la pantalla de práctica
 }
 
 export interface StageTheme {

@@ -22,6 +22,7 @@ export function renderLevel(root: HTMLElement, ctx: Ctx, params?: ScreenParams):
   }
 
   sfx.enabled = profile.settings.sound;
+  sfx.startAmbient(theme.sound?.ambient);
   const engine = new ExerciseEngine(exercise);
 
   const screen = el('div', 'level-screen');
@@ -146,5 +147,8 @@ export function renderLevel(root: HTMLElement, ctx: Ctx, params?: ScreenParams):
 
   refresh();
 
-  return () => document.removeEventListener('keydown', onKeyDown);
+  return () => {
+    document.removeEventListener('keydown', onKeyDown);
+    sfx.stopAmbient();
+  };
 }

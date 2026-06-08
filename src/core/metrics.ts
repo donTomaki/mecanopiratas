@@ -4,10 +4,13 @@ export function accuracy(correct: number, total: number): number {
   return Math.round((correct / total) * 1000) / 10;
 }
 
-/** Pulsaciones por minuto. Sin tiempo transcurrido → 0. */
+/** Tope de letras por minuto: la escritura sintética/instantánea no debe dar valores absurdos. */
+export const MAX_PPM = 300;
+
+/** Pulsaciones por minuto, con tope MAX_PPM. Sin tiempo transcurrido → 0. */
 export function ppm(chars: number, elapsedMs: number): number {
   if (elapsedMs <= 0) return 0;
-  return Math.round((chars / elapsedMs) * 60_000);
+  return Math.min(Math.round((chars / elapsedMs) * 60_000), MAX_PPM);
 }
 
 /** Estrellas según precisión: ≥97→3, ≥90→2, ≥80→1, si no 0. */

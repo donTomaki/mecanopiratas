@@ -17,6 +17,8 @@ export const pirates: Theme = {
   emoji: '🏴‍☠️',
   currency: { name: 'doblones', emoji: '💰' },
   finalPrize: { name: 'Tesoro Legendario', emoji: '🏆' },
+  // Mar en calma: triada menor grave (La-Do-Mi), onda suave.
+  sound: { ambient: { freqs: [110, 130.81, 164.81], wave: 'sine', volume: 0.03 } },
   palette: {
     sand: '#ffecb3', 'sand-dark': '#ffe082',
     sea: '#74c2e3', 'sea-light': '#aedff0', 'sea-deep': '#3a9cc9',
