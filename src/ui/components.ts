@@ -1,7 +1,7 @@
 import type { Ctx } from '../app';
 import type { Profile } from '../core/types';
 import { sfx } from '../services/audio';
-import { getTheme } from '../data/themes/registry';
+import { getTheme, THEME_LIST } from '../data/themes/registry';
 
 /** Crea un elemento con clase y texto opcionales. */
 export function el<K extends keyof HTMLElementTagNameMap>(
@@ -83,6 +83,36 @@ export function header(profile: Profile, ctx: Ctx): HTMLElement {
     toggle('voice', '🗣️', '🤫', 'Voz que lee las instrucciones'),
   );
 
+  const themeBtn = el('button', 'nav-button toggle-button', '🎨');
+  themeBtn.title = 'Cambiar temática';
+  themeBtn.addEventListener('click', () => openThemePicker(profile, ctx));
+  toggles.appendChild(themeBtn);
+
   bar.append(who, nav, toggles, doubloons);
   return bar;
+}
+
+function openThemePicker(profile: Profile, ctx: Ctx): void {
+  const backdrop = el('div', 'modal-backdrop');
+  backdrop.addEventListener('click', (e) => { if (e.target === backdrop) backdrop.remove(); });
+  const modal = el('div', 'modal');
+  modal.appendChild(el('h2', '', '🎨 Elige tu mundo'));
+  const grid = el('div', 'theme-grid');
+  for (const theme of THEME_LIST) {
+    const option = el('button', 'theme-option');
+    if (theme.id === profile.theme) option.classList.add('selected');
+    option.append(el('span', 'theme-emoji', theme.emoji), el('span', 'theme-name', theme.name));
+    option.addEventListener('click', () => {
+      ctx.saveCurrentProfile({ ...profile, theme: theme.id });
+      backdrop.remove();
+      ctx.go('map');
+    });
+    grid.appendChild(option);
+  }
+  modal.appendChild(grid);
+  const close = el('button', 'big-button secondary', 'Cerrar');
+  close.addEventListener('click', () => backdrop.remove());
+  modal.appendChild(close);
+  backdrop.appendChild(modal);
+  document.querySelector('#app')!.appendChild(backdrop);
 }

@@ -1,6 +1,8 @@
 import type { Ctx } from '../app';
 import { createProfile, deleteProfile, loadProfiles, saveProfile } from '../services/storage';
 import { bigButton, el, totalStars } from '../ui/components';
+import { THEME_LIST } from '../data/themes/registry';
+import type { ThemeId } from '../data/themes/types';
 
 const AVATARS = ['🦜', '🐙', '🦈', '🐢', '🦀', '🐬', '⚓', '🧭'];
 const MAX_NAME = 12;
@@ -81,6 +83,34 @@ function buildForm(ctx: Ctx): HTMLElement {
   }
   form.appendChild(picker);
 
+  form.append(el('p', 'theme-label', 'Elige tu mundo:'));
+  let selectedTheme: ThemeId = THEME_LIST[0].id;
+  const themeGrid = el('div', 'theme-grid');
+  const themeOptions: HTMLButtonElement[] = [];
+  for (const theme of THEME_LIST) {
+    const option = el('button', 'theme-option');
+    option.append(
+      el('span', 'theme-emoji', theme.emoji),
+      el('span', 'theme-name', theme.name),
+    );
+    const swatch = el('span', 'theme-swatch');
+    for (const key of ['sea', 'gold', 'paper'] as const) {
+      const dot = el('span', 'swatch-dot');
+      dot.style.background = theme.palette[key];
+      swatch.appendChild(dot);
+    }
+    option.appendChild(swatch);
+    if (theme.id === selectedTheme) option.classList.add('selected');
+    option.addEventListener('click', () => {
+      selectedTheme = theme.id;
+      themeOptions.forEach((o) => o.classList.remove('selected'));
+      option.classList.add('selected');
+    });
+    themeOptions.push(option);
+    themeGrid.appendChild(option);
+  }
+  form.appendChild(themeGrid);
+
   form.appendChild(
     bigButton('¡A navegar! ⛵', () => {
       const name = input.value.trim();
@@ -88,7 +118,7 @@ function buildForm(ctx: Ctx): HTMLElement {
         input.focus();
         return;
       }
-      const profile = createProfile(name, selectedAvatar);
+      const profile = createProfile(name, selectedAvatar, selectedTheme);
       saveProfile(profile);
       ctx.state.profile = profile;
       ctx.go('map');
